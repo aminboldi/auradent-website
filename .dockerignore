@@ -6,4 +6,3 @@ node_modules
 !AGENTS.md
 Dockerfile
 .dockerignore
-public/images

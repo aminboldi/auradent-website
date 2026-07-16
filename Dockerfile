@@ -7,10 +7,18 @@ FROM base AS deps
 COPY package.json package-lock.json ./
 RUN npm ci --only=production
 
+ARG MEDIA_TARBALL_URL
+
 FROM base AS builder
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
+RUN mkdir -p public/images && \
+    if [ -n "$MEDIA_TARBALL_URL" ]; then \
+      wget -q "$MEDIA_TARBALL_URL" -O /tmp/media.tar.gz && \
+      tar -xzf /tmp/media.tar.gz -C public/ && \
+      rm /tmp/media.tar.gz; \
+    fi
 RUN npm run build
 
 FROM base AS runner
