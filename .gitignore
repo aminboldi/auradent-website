@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# images (stored externally, not tracked in repo)
+/public/images/
+/images/
+
+# media tarball (for deployment, not source)
+media.tar.gz
